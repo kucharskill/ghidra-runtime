@@ -1,6 +1,6 @@
 {
   "name": "ghidra-runtime",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Run Ghidra headless on Windows x64 with a private Eclipse Temurin JDK.",
   "license": "MIT",
   "author": "Łukasz Kucharski",
