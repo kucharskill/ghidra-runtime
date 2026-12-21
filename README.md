@@ -1,26 +1,25 @@
 # Ghidra Runtime
 
 Run Ghidra's headless analyzer on Windows x64 with a private Eclipse Temurin JDK.
-Use x64 Node.js 22.18 or later with npm. To install the runtime and print its paths, run
+With x64 Node.js 22.18 or later and npm, check the Ghidra version by running
 
 ```powershell
-npx -y --prefer-online ghidra-runtime@latest info --json
+npx -y --prefer-online ghidra-runtime@latest analyzeHeadless --version
 ```
 
-The first run downloads and verifies two ZIP files. Expect one JSON object with
-`ghidraVersion`, `javaVersion`, and absolute paths to both installations.
-For example, Ghidra 12.2 accepts JDK 25 or later.
+The first run downloads and verifies Ghidra and a compatible JDK, then prints
+the Ghidra version on one line, for example `12.2`. Ghidra 12.2 requires a
+64-bit JDK version 25 or later. You can leave your system Java settings unchanged.
 
 ## Commands
 
-```powershell
-npx -y --prefer-online ghidra-runtime@latest --version
-npx -y --prefer-online ghidra-runtime@latest analyzeHeadless --version
-npx -y --prefer-online ghidra-runtime@latest analyzeHeadless --help
-```
+- `npx -y --prefer-online ghidra-runtime@latest --version` prints the wrapper
+  version without downloading Ghidra or Java.
+- `npx -y --prefer-online ghidra-runtime@latest analyzeHeadless --help` prints
+  Ghidra's usage instructions. Ghidra 12.2 returns exit code 1 for this command.
+- `npx -y --prefer-online ghidra-runtime@latest info --json` prints one JSON
+  object with `ghidraVersion`, `javaVersion` and absolute paths to both installations.
 
-The first command prints the wrapper version. The second prints the Ghidra version.
-The third prints native usage. Ghidra 12.2 exits with status 1 when it prints usage.
 Pass other [headless arguments](https://ghidra.re/ghidra_docs/api/ghidra/app/util/headless/AnalyzeHeadless.html)
 after `analyzeHeadless`. The process inherits your working directory and standard streams.
 
@@ -34,9 +33,11 @@ change the default 2G heap limit.
 ## Downloads and offline use
 
 The default cache is `%LOCALAPPDATA%\ghidra-runtime\win32-x64`.
-On first use and after 24 hours, the wrapper checks for stable Ghidra and
-compatible Windows x64 Temurin releases. A failed check also starts the
-24-hour interval. If an update fails, the last working pair remains available.
+By default, the first `analyzeHeadless` or `info --json` invocation installs
+the latest stable Ghidra and the latest compatible Temurin JDK. The next
+check runs on the first such invocation at least 24 hours after the previous
+attempt, even if that attempt failed. Verified updates take effect on the
+same invocation. If an update fails, the wrapper uses the last working pair.
 
 | Environment variable | Value |
 | --- | --- |
